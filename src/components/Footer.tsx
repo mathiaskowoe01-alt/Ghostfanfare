@@ -37,28 +37,28 @@ export function Footer() {
             </h3>
             <ul className="mt-4 space-y-2.5 text-sm text-[#A1A1AA]">
               <li>
-                <Link href="/boutique?categorie=marches" className="link-underline hover:text-[#22D3EE]">
-                  Marches &amp; Défilés
+                <Link href="/boutique" className="link-underline hover:text-[#22D3EE]">
+                  Tout le répertoire
                 </Link>
               </li>
               <li>
-                <Link href="/boutique?categorie=fanfare-moderne" className="link-underline hover:text-[#22D3EE]">
-                  Fanfare Moderne / Afro-Brass
+                <Link href="/boutique?categorie=cantique" className="link-underline hover:text-[#22D3EE]">
+                  Cantique
                 </Link>
               </li>
               <li>
-                <Link href="/boutique?categorie=ceremonie" className="link-underline hover:text-[#22D3EE]">
-                  Cérémonie &amp; Répertoire Sacré
+                <Link href="/espace" className="link-underline hover:text-[#22D3EE]">
+                  Mon Espace Fanfariste
                 </Link>
               </li>
               <li>
-                <Link href="/boutique?categorie=solos-trompette" className="link-underline hover:text-[#22D3EE]">
-                  Solos Trompette Si♭
+                <Link href="/panier" className="link-underline hover:text-[#22D3EE]">
+                  Mon Panier
                 </Link>
               </li>
               <li>
-                <Link href="/boutique?categorie=echauffements" className="link-underline hover:text-[#22D3EE]">
-                  Échauffements &amp; Aigus
+                <Link href="/admin" className="link-underline text-[#F59E0B] hover:text-[#22D3EE]">
+                  Admin Studio
                 </Link>
               </li>
             </ul>
@@ -105,11 +105,16 @@ export function Footer() {
                   studio@ghostfanfare.com
                 </a>
               </li>
-              <li className="flex items-center gap-2.5">
-                <Phone className="h-4 w-4 shrink-0 text-[#F59E0B]" aria-hidden="true" />
-                <a href="tel:+2290196000000" className="font-mono-data hover:text-[#FAFAFA] transition-colors">
-                  +229 01 96 00 00 00
-                </a>
+              <li className="flex items-start gap-2.5">
+                <Phone className="h-4 w-4 shrink-0 text-[#F59E0B] mt-0.5" aria-hidden="true" />
+                <div className="flex flex-col gap-1">
+                  <a href="tel:+22901573076677" className="font-mono-data hover:text-[#FAFAFA] transition-colors">
+                    +229 01573076677
+                  </a>
+                  <a href="tel:+2290140609343" className="font-mono-data hover:text-[#FAFAFA] transition-colors">
+                    +229 0140609343
+                  </a>
+                </div>
               </li>
               <li className="flex items-center gap-2.5">
                 <MapPin className="h-4 w-4 shrink-0 text-[#4ADE80]" aria-hidden="true" />

@@ -16,7 +16,7 @@ import {
   Layers,
 } from "lucide-react";
 import { Score } from "@/lib/types";
-import { SCORES, formatFcfa, formatEur } from "@/lib/catalog";
+import { formatFcfa, formatEur } from "@/lib/catalog";
 import { useStore } from "@/context/StoreContext";
 import { useAudio } from "@/context/AudioContext";
 import { MultiTrackStudioPlayer } from "./MultiTrackStudioPlayer";
@@ -24,19 +24,39 @@ import { SheetPreview } from "./SheetPreview";
 import { PartitionCard } from "./PartitionCard";
 
 interface ScoreDetailViewProps {
-  score: Score;
+  scoreId?: string;
+  initialScore?: Score;
 }
 
-export function ScoreDetailView({ score }: ScoreDetailViewProps) {
-  const { addToCart, isInCart, isUnlocked, isFavorite, toggleFavorite } = useStore();
+export function ScoreDetailView({ scoreId, initialScore }: ScoreDetailViewProps) {
+  const { scores, getScore, addToCart, isInCart, isUnlocked, isFavorite, toggleFavorite } = useStore();
   const { currentScore, isPlaying, currentStep } = useAudio();
+
+  const score = (scoreId ? getScore(scoreId) : undefined) || initialScore;
+
+  if (!score) {
+    return (
+      <div className="mx-auto max-w-2xl px-6 py-24 text-center">
+        <h1 className="font-display text-3xl font-bold text-[#FAFAFA]">Partition introuvable</h1>
+        <p className="mt-3 text-sm text-[#A1A1AA]">
+          Cette partition n&apos;existe pas ou a été retirée du catalogue.
+        </p>
+        <Link
+          href="/boutique"
+          className="btn-magnetic mt-6 inline-flex h-11 items-center gap-2 rounded-xl bg-[#22D3EE] px-6 text-sm font-bold text-[#09090B]"
+        >
+          Retour au catalogue
+        </Link>
+      </div>
+    );
+  }
 
   const unlocked = isUnlocked(score.id);
   const inCart = isInCart(score.id);
   const fav = isFavorite(score.id);
   const isThisPlaying = currentScore?.id === score.id && isPlaying;
 
-  const related = SCORES.filter((s) => s.id !== score.id).slice(0, 3);
+  const related = scores.filter((s) => s.id !== score.id).slice(0, 3);
 
   return (
     <div className="mx-auto max-w-7xl px-6 md:px-10 py-10 sm:py-14">

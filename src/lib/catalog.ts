@@ -1,4 +1,4 @@
-import { Score, ScoreCategory, Testimonial, PupitreTrack } from "./types";
+import { Score, CategoryItem, Testimonial, PupitreTrack } from "./types";
 
 const FCFA_TO_EUR = 655.957;
 
@@ -11,29 +11,29 @@ export function formatEur(amountFcfa: number): string {
   return `~${eur.toFixed(2).replace(".", ",")} €`;
 }
 
-export const CATEGORIES: { id: ScoreCategory | "all"; label: string; description: string }[] = [
-  { id: "all", label: "Tout le répertoire", description: "L'intégralité des portées & pistes cuivres" },
-  { id: "marches", label: "Marches & Défilés", description: "Arrangements percutants pour parades" },
-  { id: "fanfare-moderne", label: "Fanfare Moderne", description: "Afro-brass, grooves urbains & brass band" },
-  { id: "ceremonie", label: "Cérémonie & Sacré", description: "Sonneries solennelles & cantiques cuivres" },
-  { id: "solos-trompette", label: "Solos Trompette", description: "Traits techniques & solos de bravoure Si♭" },
-  { id: "echauffements", label: "Échauffements", description: "Flexibilité, aigus & endurance embouchure" },
+export const DEFAULT_CATEGORIES: CategoryItem[] = [
+  { id: "cantique", label: "Cantique", description: "Cantiques & arrangements cuivres pour fanfare" },
 ];
 
-const FULL_FANFARE_PUPITRES: PupitreTrack[] = [
+export const CATEGORIES: CategoryItem[] = [
+  { id: "all", label: "Tout le répertoire", description: "L'intégralité des portées & pistes cuivres" },
+  ...DEFAULT_CATEGORIES,
+];
+
+export const FULL_FANFARE_PUPITRES: PupitreTrack[] = [
   {
     id: "ensemble",
     label: "Ensemble complet",
     shortLabel: "Ensemble",
-    instrumentRole: "Mixage complet cuivres + percussions de fanfare",
+    instrumentRole: "Mixage complet des 4 pupitres (Soprano, Alto, Ténor, Basse)",
     clef: "Multi",
     transposition: "Conducteur Ut / Si♭",
     color: "#22D3EE",
   },
   {
     id: "trompette-1",
-    label: "Trompette 1 (Lead)",
-    shortLabel: "Tpt 1",
+    label: "Soprano",
+    shortLabel: "Soprano",
     instrumentRole: "Voix mélodique principale & registre aigu",
     clef: "Sol",
     transposition: "Si♭",
@@ -41,56 +41,36 @@ const FULL_FANFARE_PUPITRES: PupitreTrack[] = [
   },
   {
     id: "trompette-2",
-    label: "Trompette 2 (Harmonie)",
-    shortLabel: "Tpt 2",
-    instrumentRole: "Tierces, sixtes et contre-chants",
+    label: "Alto",
+    shortLabel: "Alto",
+    instrumentRole: "Voix d'harmonie médium-aigu & contre-chants",
     clef: "Sol",
     transposition: "Si♭",
     color: "#38BDF8",
   },
   {
-    id: "cornet",
-    label: "Cornet / Bugle",
-    shortLabel: "Cornet",
-    instrumentRole: "Soutien médium chaleureux & relances",
-    clef: "Sol",
-    transposition: "Si♭",
-    color: "#A78BFA",
-  },
-  {
     id: "trombone",
-    label: "Trombone",
-    shortLabel: "Trombone",
-    instrumentRole: "Punches rythmiques & harmonie grave",
+    label: "Ténor",
+    shortLabel: "Ténor",
+    instrumentRole: "Soutien harmonique médium-grave",
     clef: "Fa",
     transposition: "Ut / Si♭",
     color: "#FB7185",
   },
   {
     id: "tuba",
-    label: "Tuba / Soubassophone",
-    shortLabel: "Tuba",
-    instrumentRole: "Ligne de basse motrice de fanfare",
+    label: "Basse",
+    shortLabel: "Basse",
+    instrumentRole: "Ligne de basse fondamentale",
     clef: "Fa",
     transposition: "Si♭ / Ut",
     color: "#4ADE80",
   },
 ];
 
-const SOLO_TRUMPET_PUPITRES: PupitreTrack[] = [
-  FULL_FANFARE_PUPITRES[0],
-  FULL_FANFARE_PUPITRES[1],
-  FULL_FANFARE_PUPITRES[2],
-  FULL_FANFARE_PUPITRES[5],
-];
+const SOLO_TRUMPET_PUPITRES: PupitreTrack[] = FULL_FANFARE_PUPITRES;
 
-const CEREMONY_PUPITRES: PupitreTrack[] = [
-  FULL_FANFARE_PUPITRES[0],
-  FULL_FANFARE_PUPITRES[1],
-  FULL_FANFARE_PUPITRES[2],
-  FULL_FANFARE_PUPITRES[4],
-  FULL_FANFARE_PUPITRES[5],
-];
+const CEREMONY_PUPITRES: PupitreTrack[] = FULL_FANFARE_PUPITRES;
 
 export const SCORES: Score[] = [
   {
@@ -100,8 +80,8 @@ export const SCORES: Score[] = [
     subtitle: "Marche triomphale à 5 voix cuivres + batterie de parade",
     composer: "Maître Kossi Agbessi",
     arranger: "Studio GhostFanfare",
-    category: "marches",
-    categoryLabel: "Marches & Défilés",
+    category: "cantique",
+    categoryLabel: "Cantique",
     key: "Si♭",
     timeSignature: "4/4",
     bpm: 116,
@@ -167,8 +147,8 @@ export const SCORES: Score[] = [
     subtitle: "Afro-Brass Groove explosif — riffs synchronisés & breaks fanfare",
     composer: "Maître Kossi Agbessi",
     arranger: "Maître Kossi Agbessi",
-    category: "fanfare-moderne",
-    categoryLabel: "Fanfare Moderne",
+    category: "cantique",
+    categoryLabel: "Cantique",
     key: "Mi♭",
     timeSignature: "4/4",
     bpm: 124,
@@ -233,8 +213,8 @@ export const SCORES: Score[] = [
     subtitle: "Hymne solennel de cérémonie pour pupitres cuivres",
     composer: "Jean-Luc Tossou",
     arranger: "Studio GhostFanfare",
-    category: "ceremonie",
-    categoryLabel: "Cérémonie & Sacré",
+    category: "cantique",
+    categoryLabel: "Cantique",
     key: "Si♭",
     timeSignature: "4/4",
     bpm: 92,
@@ -292,8 +272,8 @@ export const SCORES: Score[] = [
     subtitle: "Solo de bravoure & étude vélocité Trompette Si♭",
     composer: "Maître Kossi Agbessi",
     arranger: "Maître Kossi Agbessi",
-    category: "solos-trompette",
-    categoryLabel: "Solos Trompette",
+    category: "cantique",
+    categoryLabel: "Cantique",
     key: "Si♭",
     timeSignature: "2/4",
     bpm: 136,
@@ -354,8 +334,8 @@ export const SCORES: Score[] = [
     subtitle: "Parade rythmée en Fa majeur avec appels de cornets",
     composer: "Rodrigue Houngbédji",
     arranger: "Studio GhostFanfare",
-    category: "marches",
-    categoryLabel: "Marches & Défilés",
+    category: "cantique",
+    categoryLabel: "Cantique",
     key: "Fa",
     timeSignature: "2/2",
     bpm: 118,
@@ -413,8 +393,8 @@ export const SCORES: Score[] = [
     subtitle: "Programme quotidien 15 min : colonnes d'air, liaisons & endurance",
     composer: "Pédagogie GhostFanfare",
     arranger: "Maître Kossi Agbessi",
-    category: "echauffements",
-    categoryLabel: "Échauffements",
+    category: "cantique",
+    categoryLabel: "Cantique",
     key: "Si♭",
     timeSignature: "4/4",
     bpm: 84,
@@ -471,8 +451,8 @@ export const SCORES: Score[] = [
     subtitle: "Cantique festif arrangé pour quatuor & fanfare d'église",
     composer: "Maître Kossi Agbessi",
     arranger: "Maître Kossi Agbessi",
-    category: "ceremonie",
-    categoryLabel: "Cérémonie & Sacré",
+    category: "cantique",
+    categoryLabel: "Cantique",
     key: "Ut",
     timeSignature: "4/4",
     bpm: 108,
@@ -531,8 +511,8 @@ export const SCORES: Score[] = [
     subtitle: "Show-stopper Brass Band — coupé-décalé cuivres & final tutti",
     composer: "Wilfried Kouassi",
     arranger: "Studio GhostFanfare",
-    category: "fanfare-moderne",
-    categoryLabel: "Fanfare Moderne",
+    category: "cantique",
+    categoryLabel: "Cantique",
     key: "Mi♭",
     timeSignature: "4/4",
     bpm: 128,

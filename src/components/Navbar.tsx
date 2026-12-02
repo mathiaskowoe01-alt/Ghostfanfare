@@ -4,9 +4,10 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ShoppingBag, User, Menu, X, ArrowRight } from "lucide-react";
+import { ShoppingBag, User, Menu, X, ArrowRight, Shield, Sun, Moon } from "lucide-react";
 import { BrandLogo } from "./BrandLogo";
 import { useStore } from "@/context/StoreContext";
+import { useTheme } from "@/context/ThemeContext";
 
 const NAV_LINKS = [
   { href: "/", label: "Accueil" },
@@ -19,6 +20,7 @@ const NAV_LINKS = [
 export function Navbar() {
   const pathname = usePathname();
   const { cart, user } = useStore();
+  const { theme, toggleTheme } = useTheme();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -79,6 +81,33 @@ export function Navbar() {
 
           {/* Right: Actions */}
           <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={theme === "light" ? "Passer en mode sombre" : "Passer en mode lumière"}
+              title={theme === "light" ? "Mode sombre" : "Mode lumière"}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#27272A] bg-[#18181B] text-[#A1A1AA] hover:border-[#22D3EE]/60 hover:text-[#22D3EE] transition-all duration-200 hover:rotate-12"
+            >
+              {theme === "light" ? (
+                <Moon className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Sun className="h-4 w-4 text-[#F59E0B]" aria-hidden="true" />
+              )}
+            </button>
+
+            <Link
+              href="/admin"
+              aria-label="Ouvrir le panneau Admin Studio"
+              title="Admin Studio"
+              className={`hidden sm:inline-flex h-10 w-10 items-center justify-center rounded-xl border transition-colors ${
+                pathname.startsWith("/admin")
+                  ? "border-[#F59E0B]/60 bg-[#F59E0B]/15 text-[#F59E0B]"
+                  : "border-[#27272A] bg-[#18181B] text-[#A1A1AA] hover:border-[#F59E0B]/60 hover:text-[#F59E0B]"
+              }`}
+            >
+              <Shield className="h-4 w-4" aria-hidden="true" />
+            </Link>
+
             <Link
               href="/panier"
               aria-label={`Panier (${cart.length} article${cart.length > 1 ? "s" : ""})`}

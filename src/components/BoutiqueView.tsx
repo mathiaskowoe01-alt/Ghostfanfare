@@ -3,7 +3,7 @@
 import React, { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, RotateCcw, Music2 } from "lucide-react";
-import { CATEGORIES, SCORES } from "@/lib/catalog";
+import { useStore } from "@/context/StoreContext";
 import { Difficulty, MusicalKey, ScoreCategory } from "@/lib/types";
 import { PartitionCard } from "./PartitionCard";
 
@@ -19,11 +19,20 @@ const DIFFICULTIES: (Difficulty | "all")[] = [
 type SortMode = "popular" | "price-asc" | "price-desc" | "bpm-desc";
 
 export function BoutiqueView() {
+  const { scores, categories } = useStore();
+  const allCategories = useMemo(
+    () => [
+      { id: "all", label: "Tout le répertoire", description: "L'intégralité des portées & pistes cuivres" },
+      ...categories,
+    ],
+    [categories]
+  );
+
   const searchParams = useSearchParams();
   const initialCat = (searchParams.get("categorie") as ScoreCategory | "all") || "all";
 
   const [category, setCategory] = useState<ScoreCategory | "all">(
-    CATEGORIES.some((c) => c.id === initialCat) ? initialCat : "all"
+    allCategories.some((c) => c.id === initialCat) ? initialCat : "all"
   );
   const [musicalKey, setMusicalKey] = useState<MusicalKey | "all">("all");
   const [difficulty, setDifficulty] = useState<Difficulty | "all">("all");
@@ -32,7 +41,7 @@ export function BoutiqueView() {
 
   const filteredScores = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = SCORES.filter((score) => {
+    const list = scores.filter((score) => {
       if (category !== "all" && score.category !== category) return false;
       if (musicalKey !== "all" && score.key !== musicalKey) return false;
       if (difficulty !== "all" && score.difficulty !== difficulty) return false;
@@ -49,7 +58,7 @@ export function BoutiqueView() {
       if (sort === "bpm-desc") return b.bpm - a.bpm;
       return b.downloads - a.downloads;
     });
-  }, [category, musicalKey, difficulty, query, sort]);
+  }, [scores, category, musicalKey, difficulty, query, sort]);
 
   const resetFilters = () => {
     setCategory("all");
@@ -106,7 +115,7 @@ export function BoutiqueView() {
                 Catégories
               </p>
               <div className="flex flex-col gap-1.5">
-                {CATEGORIES.map((cat) => {
+                {allCategories.map((cat) => {
                   const active = category === cat.id;
                   return (
                     <button

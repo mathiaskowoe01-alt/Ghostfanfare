@@ -30,7 +30,8 @@ export default function MentionsLegalesPage() {
           <a href="mailto:studio@ghostfanfare.com" className="text-[#22D3EE] underline">
             studio@ghostfanfare.com
           </a>{" "}
-          — Téléphone : <span className="font-mono-data text-[#FAFAFA]">+229 01 96 00 00 00</span>
+          — Téléphones : <span className="font-mono-data text-[#FAFAFA]">+229 01573076677</span> /{" "}
+          <span className="font-mono-data text-[#FAFAFA]">+229 0140609343</span>
         </p>
       </section>
 

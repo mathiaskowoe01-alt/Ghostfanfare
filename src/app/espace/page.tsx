@@ -14,18 +14,18 @@ import {
   Lock,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { SCORES, formatFcfa } from "@/lib/catalog";
+import { formatFcfa } from "@/lib/catalog";
 import { PartitionCard } from "@/components/PartitionCard";
 
 export default function EspacePage() {
-  const { user, loginDemo, logout, unlockedIds, favorites, orders } = useStore();
+  const { scores, user, loginDemo, logout, unlockedIds, favorites, orders } = useStore();
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
   const [instrument, setInstrument] = useState("Trompette 1 (Si♭)");
   const [error, setError] = useState("");
 
-  const unlockedScores = SCORES.filter((s) => unlockedIds.includes(s.id));
-  const favoriteScores = SCORES.filter((s) => favorites.includes(s.id));
+  const unlockedScores = scores.filter((s) => unlockedIds.includes(s.id));
+  const favoriteScores = scores.filter((s) => favorites.includes(s.id));
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();

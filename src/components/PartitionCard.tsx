@@ -36,7 +36,7 @@ export function PartitionCard({ score }: PartitionCardProps) {
       }`}
     >
       {/* Top Visual Sleeve */}
-      <div className="relative h-48 w-full overflow-hidden">
+      <div className="preserve-dark relative h-48 w-full overflow-hidden">
         <ScoreCoverArt score={score} isPlaying={isThisPlaying} className="h-full w-full" />
 
         {/* Top Badges */}

@@ -7,7 +7,6 @@ import {
   ArrowRight,
   FileMusic,
   Headphones,
-  Sparkles,
   ShieldCheck,
   Zap,
   SlidersHorizontal,
@@ -15,9 +14,9 @@ import {
   CheckCircle2,
   Play,
 } from "lucide-react";
-import { SCORES, TESTIMONIALS } from "@/lib/catalog";
+import { TESTIMONIALS } from "@/lib/catalog";
+import { useStore } from "@/context/StoreContext";
 import { PartitionCard } from "./PartitionCard";
-import { MultiTrackStudioPlayer } from "./MultiTrackStudioPlayer";
 import { AnimatedCounter } from "./AnimatedCounter";
 
 const ROTATING_PHRASES = [
@@ -27,6 +26,7 @@ const ROTATING_PHRASES = [
 ];
 
 export function HomeView() {
+  const { scores } = useStore();
   const [phraseIdx, setPhraseIdx] = useState(0);
 
   useEffect(() => {
@@ -36,8 +36,8 @@ export function HomeView() {
     return () => window.clearInterval(id);
   }, []);
 
-  const featuredScores = SCORES.filter((s) => s.featured);
-  const demoScore = SCORES[0];
+  const featuredScores = scores.filter((s) => s.featured);
+  const demoScore = scores[0];
 
   return (
     <div className="relative overflow-x-clip">
@@ -75,22 +75,12 @@ export function HomeView() {
 
         <div className="relative mx-auto max-w-7xl px-6 md:px-10">
           <div className="mx-auto max-w-4xl text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4 }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#22D3EE]/35 bg-[#22D3EE]/10 px-4 py-1.5 font-mono-data text-xs font-medium text-[#22D3EE]"
-            >
-              <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
-              ACADÉMIE DIGITALE DES FANFARISTES &amp; TROMPETTISTES
-            </motion.div>
-
             {/* Accessible H1 with smooth whole-phrase animation (never letter-split) */}
             <motion.h1
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.48, delay: 0.08 }}
-              className="mt-6 font-display text-4xl sm:text-6xl lg:text-[4.6rem] font-extrabold tracking-tight text-[#FAFAFA] leading-[1.06]"
+              className="font-display text-4xl sm:text-6xl lg:text-[4.6rem] font-extrabold tracking-tight text-[#FAFAFA] leading-[1.06]"
             >
               Élevez Votre
               <span className="mt-2 block min-h-[1.2em]">
@@ -136,13 +126,13 @@ export function HomeView() {
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
-              <a
-                href="#studio-live"
+              <Link
+                href={demoScore ? `/boutique/${demoScore.slug}` : "/boutique"}
                 className="btn-magnetic inline-flex h-13 items-center gap-2 rounded-xl border border-[#3F3F46] bg-[#18181B]/85 backdrop-blur-md px-6 text-sm sm:text-base font-semibold text-[#FAFAFA] hover:border-[#22D3EE]/60 hover:bg-[#27272A]"
               >
                 <Play className="h-4 w-4 text-[#22D3EE] fill-current" aria-hidden="true" />
                 Tester le lecteur multi-pupitres
-              </a>
+              </Link>
             </motion.div>
 
             {/* Clean Flex Trust Pills (zero orphan bullet on mobile wrap) */}
@@ -167,30 +157,8 @@ export function HomeView() {
             </motion.div>
           </div>
 
-          {/* Interactive Micro-UI Showcase: Live Multi-Track Brass Studio */}
-          <motion.div
-            id="studio-live"
-            initial={{ opacity: 0, y: 28 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, delay: 0.36 }}
-            className="mx-auto mt-14 max-w-4xl scroll-mt-24"
-          >
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
-              <span className="font-mono-data text-xs uppercase tracking-widest text-[#22D3EE]">
-                Démo Interactive • Cliquez sur un pupitre pour l&apos;isoler
-              </span>
-              <Link
-                href={`/boutique/${demoScore.slug}`}
-                className="link-underline text-xs font-medium text-[#A1A1AA] hover:text-[#22D3EE]"
-              >
-                Voir la portée complète →
-              </Link>
-            </div>
-            <MultiTrackStudioPlayer score={demoScore} compact />
-          </motion.div>
-
           {/* Animated Studio Metrics Strip */}
-          <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="mx-auto mt-14 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-4">
             {[
               { value: 8, suffix: "+", label: "Arrangements Studio", accent: "text-[#22D3EE]" },
               { value: 6, suffix: "", label: "Pupitres Isolés", accent: "text-[#F59E0B]" },
@@ -237,8 +205,8 @@ export function HomeView() {
                 bg: "bg-[#22D3EE]/12 border-[#22D3EE]/30",
                 title: "Portées PDF Sécurisées",
                 desc: "Conducteur général et parties séparées en Si♭, Mi♭, Fa ou Ut. Gravure studio ultra-lisible sur pupitre extérieur comme sur tablette.",
-                cta: "Explorer les marches",
-                href: "/boutique?categorie=marches",
+                cta: "Explorer les cantiques",
+                href: "/boutique?categorie=cantique",
               },
               {
                 icon: Headphones,
@@ -246,8 +214,8 @@ export function HomeView() {
                 bg: "bg-[#F59E0B]/12 border-[#F59E0B]/30",
                 title: "Audios Isolés par Pupitre",
                 desc: "Écoutez l'Ensemble complet ou isolez instantanément Trompette 1, Trompette 2, Cornet, Trombone ou Tuba avec vitesse réglable et métronome.",
-                cta: "Voir le répertoire moderne",
-                href: "/boutique?categorie=fanfare-moderne",
+                cta: "Voir le catalogue",
+                href: "/boutique",
               },
               {
                 icon: SlidersHorizontal,
@@ -255,8 +223,8 @@ export function HomeView() {
                 bg: "bg-[#4ADE80]/12 border-[#4ADE80]/30",
                 title: "Solos & Échauffements Aigus",
                 desc: "Des routines quotidiennes de flexibilité, d'endurance d'embouchure et des solos techniques pensés pour faire grimper votre niveau.",
-                cta: "Découvrir les exercices",
-                href: "/boutique?categorie=echauffements",
+                cta: "Découvrir les cantiques",
+                href: "/boutique?categorie=cantique",
               },
             ].map((item) => {
               const Icon = item.icon;
@@ -310,7 +278,7 @@ export function HomeView() {
               href="/boutique"
               className="btn-magnetic inline-flex h-11 items-center gap-2 rounded-xl border border-[#3F3F46] bg-[#18181B] px-5 text-sm font-semibold text-[#FAFAFA] hover:border-[#22D3EE]/60 hover:text-[#22D3EE]"
             >
-              Voir tout le catalogue ({SCORES.length})
+              Voir tout le catalogue ({scores.length})
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>

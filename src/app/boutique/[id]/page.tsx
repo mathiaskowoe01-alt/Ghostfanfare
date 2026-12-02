@@ -1,6 +1,5 @@
 import React from "react";
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { SCORES, getScoreById } from "@/lib/catalog";
 import { ScoreDetailView } from "@/components/ScoreDetailView";
 
@@ -15,7 +14,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { id } = await params;
   const score = getScoreById(id);
-  if (!score) return { title: "Partition introuvable" };
+  if (!score) return { title: "Partition Studio" };
   return {
     title: `${score.title} (${score.key})`,
     description: `${score.subtitle} — Partition PDF sécurisée et ${score.pupitres.length} pistes audio par pupitre.`,
@@ -24,7 +23,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function ScoreDetailPage({ params }: PageProps) {
   const { id } = await params;
-  const score = getScoreById(id);
-  if (!score) notFound();
-  return <ScoreDetailView score={score} />;
+  const initialScore = getScoreById(id);
+  return <ScoreDetailView scoreId={id} initialScore={initialScore} />;
 }

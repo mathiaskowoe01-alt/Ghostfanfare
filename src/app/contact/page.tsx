@@ -63,14 +63,24 @@ export default function ContactPage() {
               Idéal pour envoyer un extrait vocal ou discuter rapidement d&apos;une commande de
               partition ou d&apos;un paiement Mobile Money.
             </p>
-            <a
-              href="https://wa.me/2290196000000"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-magnetic mt-5 inline-flex items-center gap-2 rounded-xl bg-[#4ADE80] px-5 py-2.5 text-sm font-bold text-[#09090B]"
-            >
-              Ouvrir WhatsApp
-            </a>
+            <div className="mt-5 flex flex-wrap gap-2.5">
+              <a
+                href="https://wa.me/22901573076677"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-magnetic inline-flex items-center gap-2 rounded-xl bg-[#4ADE80] px-4 py-2.5 text-sm font-bold text-[#09090B]"
+              >
+                WhatsApp 1 (+229 01573076677)
+              </a>
+              <a
+                href="https://wa.me/2290140609343"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-magnetic inline-flex items-center gap-2 rounded-xl border border-[#4ADE80]/45 bg-[#4ADE80]/12 px-4 py-2.5 text-sm font-semibold text-[#4ADE80] hover:bg-[#4ADE80]/20"
+              >
+                WhatsApp 2 (+229 0140609343)
+              </a>
+            </div>
           </div>
 
           <div className="studio-card rounded-2xl p-7">

@@ -13,7 +13,7 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { getScoreById, formatFcfa, formatEur } from "@/lib/catalog";
+import { formatFcfa, formatEur } from "@/lib/catalog";
 import { Order } from "@/lib/types";
 import { ScoreCoverArt } from "@/components/ScoreCoverArt";
 
@@ -31,7 +31,7 @@ const PAYMENT_METHODS: {
 
 export default function PanierPage() {
   const router = useRouter();
-  const { cart, removeFromCart, completeCheckout, user } = useStore();
+  const { cart, getScore, removeFromCart, completeCheckout, user } = useStore();
 
   const [paymentMethod, setPaymentMethod] = useState<Order["paymentMethod"]>("MTN MoMo");
   const [fullName, setFullName] = useState(user?.name || "");
@@ -41,7 +41,7 @@ export default function PanierPage() {
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
 
   const items = cart
-    .map((c) => getScoreById(c.scoreId))
+    .map((c) => getScore(c.scoreId))
     .filter((s): s is NonNullable<typeof s> => Boolean(s));
 
   const totalFcfa = items.reduce((sum, s) => sum + s.priceFcfa, 0);

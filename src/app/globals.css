@@ -239,3 +239,179 @@ h1, h2, h3, h4, .font-display {
 ::-webkit-scrollbar-thumb:hover {
   background: #3F3F46;
 }
+
+/* ==========================================================================
+   MODE LUMIÈRE — "LUMIÈRE ÉPURÉE STUDIO" (Scandinave Clair + Cuivres)
+   Fond principal : #FAFBFC | Cartes : #FFFFFF | Hover : #F1F5F9
+   Bordures : #E2E8F0 | Texte : #0F172A | Secondaire : #475569
+   Accent Cyan Studio : #0284C7 | Accent Laiton : #B45309 | Succès : #059669
+   ========================================================================== */
+
+html.light {
+  color-scheme: light;
+  background-color: #FAFBFC;
+  color: #0F172A;
+}
+
+html.light body {
+  background-color: #FAFBFC;
+  color: #0F172A;
+}
+
+html.light body::before {
+  opacity: 0.02;
+}
+
+/* Light Glassmorphism Navbar */
+html.light .studio-header-glass {
+  background: rgba(250, 251, 252, 0.82);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.9);
+}
+
+html.light .studio-header-glass-scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(2, 132, 199, 0.22);
+  box-shadow: 0 10px 30px -14px rgba(15, 23, 42, 0.12);
+}
+
+/* Light Studio Card with Soft Elevation */
+html.light .studio-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+html.light .studio-card:hover {
+  border-color: rgba(2, 132, 199, 0.45);
+  box-shadow: 0 18px 36px -14px rgba(2, 132, 199, 0.16), 0 6px 16px -8px rgba(15, 23, 42, 0.08);
+}
+
+/* Light Surfaces (excluding .preserve-dark album covers) */
+html.light [class*="bg-[#09090B]"]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #FAFBFC !important;
+}
+
+html.light input[class*="bg-[#09090B]"],
+html.light select[class*="bg-[#09090B]"],
+html.light textarea[class*="bg-[#09090B]"] {
+  background-color: #FFFFFF !important;
+  border-color: #CBD5E1 !important;
+  color: #0F172A !important;
+}
+
+html.light [class*="bg-[#0B0B0F]"]:not(.preserve-dark):not(.preserve-dark *),
+html.light [class*="bg-[#0C0C10]"]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #F3F6FA !important;
+}
+
+html.light [class*="bg-[#121216]"]:not(.preserve-dark):not(.preserve-dark *),
+html.light [class*="bg-[#0F1014]"]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #FFFFFF !important;
+  box-shadow: 0 4px 20px -6px rgba(15, 23, 42, 0.06);
+}
+
+html.light [class*="bg-[#18181B]"]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #F8FAFC !important;
+}
+
+html.light [class*="bg-white/5"]:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #F1F5F9 !important;
+}
+
+html.light [class*="hover:bg-[#18181B]"]:hover:not(.preserve-dark):not(.preserve-dark *),
+html.light [class*="hover:bg-[#27272A]"]:hover:not(.preserve-dark):not(.preserve-dark *),
+html.light [class*="hover:bg-white/5"]:hover:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #EEF2F6 !important;
+}
+
+/* Light Banners & Split Panels with Dark Gradients */
+html.light [class*="from-[#121923]"],
+html.light [class*="from-[#0F1B26]"] {
+  background-image: linear-gradient(135deg, #F0F9FF 0%, #FFFFFF 55%, #FFFBEB 100%) !important;
+  box-shadow: 0 20px 50px -24px rgba(2, 132, 199, 0.18) !important;
+}
+
+/* Light Borders */
+html.light [class*="border-[#27272A]"]:not(.preserve-dark):not(.preserve-dark *) {
+  border-color: #E2E8F0 !important;
+}
+
+html.light [class*="border-[#3F3F46]"]:not(.preserve-dark):not(.preserve-dark *) {
+  border-color: #CBD5E1 !important;
+}
+
+html.light [class*="divide-[#27272A]"] > :not(:first-child) {
+  border-color: #E2E8F0 !important;
+}
+
+/* Light Typography Hierarchy */
+html.light [class*="text-[#FAFAFA]"]:not(.preserve-dark):not(.preserve-dark *) {
+  color: #0F172A !important;
+}
+
+html.light [class*="text-[#E4E4E7]"]:not(.preserve-dark):not(.preserve-dark *) {
+  color: #1E293B !important;
+}
+
+html.light [class*="text-[#A1A1AA]"]:not(.preserve-dark):not(.preserve-dark *) {
+  color: #475569 !important;
+}
+
+html.light [class*="text-[#71717A]"]:not(.preserve-dark):not(.preserve-dark *) {
+  color: #64748B !important;
+}
+
+/* Light Accessible Accents (WCAG AA on white) */
+html.light .bg-clip-text {
+  background-image: linear-gradient(90deg, #0284C7 0%, #0891B2 48%, #D97706 100%) !important;
+}
+
+html.light [class*="text-[#22D3EE]"]:not(.preserve-dark):not(.preserve-dark *) {
+  color: #0284C7 !important;
+}
+
+html.light [class*="text-[#F59E0B]"]:not(.preserve-dark):not(.preserve-dark *) {
+  color: #B45309 !important;
+}
+
+html.light [class*="text-[#4ADE80]"]:not(.preserve-dark):not(.preserve-dark *) {
+  color: #059669 !important;
+}
+
+/* Primary Cyan CTA Buttons in Light Mode: Deep Cyan-Blue with Crisp White Text */
+html.light [class*="bg-[#22D3EE]"]:not([class*="bg-[#22D3EE]/"]):not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #0284C7 !important;
+  color: #FFFFFF !important;
+}
+
+html.light [class*="bg-[#22D3EE]"]:not([class*="bg-[#22D3EE]/"]):hover:not(.preserve-dark):not(.preserve-dark *) {
+  background-color: #0369A1 !important;
+}
+
+/* Light Accent Link Underline & Focus Ring */
+html.light .link-underline::after {
+  background: #0284C7;
+}
+
+html.light *:focus-visible {
+  box-shadow: 0 0 0 2px #FAFBFC, 0 0 0 4px rgba(2, 132, 199, 0.55);
+}
+
+/* Light Skeleton & Scrollbar */
+html.light .skeleton-shimmer {
+  background: linear-gradient(90deg, #F1F5F9 25%, #E2E8F0 50%, #F1F5F9 75%);
+  background-size: 200% 100%;
+}
+
+html.light ::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+html.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-color: #F1F5F9;
+}
+
+html.light ::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}

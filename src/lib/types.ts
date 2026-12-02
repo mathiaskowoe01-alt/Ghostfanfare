@@ -6,12 +6,13 @@ export type PupitreId =
   | "trombone"
   | "tuba";
 
-export type ScoreCategory =
-  | "marches"
-  | "fanfare-moderne"
-  | "ceremonie"
-  | "solos-trompette"
-  | "echauffements";
+export type ScoreCategory = string;
+
+export interface CategoryItem {
+  id: string;
+  label: string;
+  description: string;
+}
 
 export type MusicalKey = "Si♭" | "Mi♭" | "Fa" | "Ut";
 
@@ -27,6 +28,8 @@ export interface PupitreTrack {
   color: string;
   /** Optional real studio MP3/WAV URL when uploaded to Supabase/S3 later */
   audioUrl?: string;
+  /** Optional local filename attached in Admin Studio */
+  audioFileName?: string;
 }
 
 export interface ScoreNotationNote {
@@ -72,6 +75,7 @@ export interface Score {
   description: string;
   practiceTip: string;
   includedFiles: string[];
+  pdfFileName?: string;
   pupitres: PupitreTrack[];
   coverPalette: {
     primary: string;
@@ -93,6 +97,8 @@ export interface CartItem {
 export interface Order {
   id: string;
   date: string;
+  buyerName?: string;
+  buyerEmail?: string;
   items: { scoreId: string; title: string; priceFcfa: number }[];
   totalFcfa: number;
   paymentMethod: "MTN MoMo" | "Moov Money" | "Celtiis" | "Visa / Mastercard";

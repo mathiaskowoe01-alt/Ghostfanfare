@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Sora, Inter, Fira_Code } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/context/ThemeContext";
 import { StoreProvider } from "@/context/StoreContext";
 import { AudioProvider } from "@/context/AudioContext";
 import { Navbar } from "@/components/Navbar";
@@ -30,7 +31,10 @@ const firaCode = Fira_Code({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#09090B",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FAFBFC" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090B" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
@@ -68,17 +72,31 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${sora.variable} ${inter.variable} ${firaCode.variable} dark`}>
+    <html
+      lang="fr"
+      className={`${sora.variable} ${inter.variable} ${firaCode.variable} light`}
+      data-theme="light"
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('ghostfanfare_theme');if(t==='dark'||t==='light'){document.documentElement.classList.remove('light','dark');document.documentElement.classList.add(t);document.documentElement.setAttribute('data-theme',t);document.documentElement.style.colorScheme=t;}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body className="min-h-screen flex flex-col bg-[#09090B] text-[#FAFAFA] antialiased">
-        <StoreProvider>
-          <AudioProvider>
-            <Navbar />
-            <main className="flex-1 pt-20">{children}</main>
-            <Footer />
-            <GlobalMiniPlayer />
-            <ToastContainer />
-          </AudioProvider>
-        </StoreProvider>
+        <ThemeProvider>
+          <StoreProvider>
+            <AudioProvider>
+              <Navbar />
+              <main className="flex-1 pt-20">{children}</main>
+              <Footer />
+              <GlobalMiniPlayer />
+              <ToastContainer />
+            </AudioProvider>
+          </StoreProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
